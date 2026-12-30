@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to Matthew's Home Base</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #171f27;
+      --border: #2a3745;
+      --text: #eef3f7;
+      --muted: #9eb0c2;
+      --accent: #e5a95c;
+      --accent-soft: rgba(229, 169, 92, 0.14);
+      --teal: #5bc0be;
+      --teal-soft: rgba(91, 192, 190, 0.14);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #1b2836 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 36px 20px 72px;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, #1b2633 0%, #151c24 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 38px 36px;
+      margin-bottom: 28px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(229, 169, 92, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0;
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 68ch;
+    }
+    .path-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      background: #0c1116;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 14px;
+      color: var(--teal);
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(229, 169, 92, 0.45);
+      background: var(--accent);
+      color: #14191f;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--teal);
+      border: 1px solid rgba(91, 192, 190, 0.4);
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+    h2 { font-size: 22px; margin: 34px 0 14px; letter-spacing: -0.01em; }
+    .steps { display: grid; gap: 14px; }
+    .step {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 16px;
+      align-items: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .num {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(229, 169, 92, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+    }
+    .step h3 { margin: 0 0 6px; font-size: 17px; }
+    .step p { margin: 0; color: var(--muted); font-size: 15px; }
+    .prompt-box {
+      margin-top: 12px;
+      background: #0c1116;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .prompt-text { font-size: 14px; color: var(--text); font-style: italic; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .card .icon { font-size: 24px; margin-bottom: 8px; }
+    .card h3 { margin: 0 0 6px; font-size: 16px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .callout {
+      margin-top: 28px;
+      background: var(--teal-soft);
+      border: 1px solid rgba(91, 192, 190, 0.35);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .callout h3 { margin: 0 0 8px; color: var(--teal); font-size: 16px; }
+    .callout ul { margin: 0; padding-left: 20px; color: var(--text); font-size: 14.5px; }
+    .callout li { margin-bottom: 6px; }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.92em;
+    }
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="badge">Personal AI Studio &bull; Start Here</div>
+      <h1>Welcome to Matthew's Home Base</h1>
+      <p class="lead">
+        Michel set up your own private creative workspace on the Windows computer — with your own
+        dedicated AI agent, completely separate from Michel's drive, accounts, and projects.
+        You don't need to know how to code: you're the creative director, and your agent is your crew.
+      </p>
+      <div class="path-pill">
+        <span id="folderPath">C:\Matthews-Home-Base</span>
+        <button class="btn btn-ghost" onclick="copyText('folderPath', this)">Copy Path</button>
+      </div>
+    </section>
+
+    <h2>Start Your First Session in 3 Easy Steps</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <div>
+          <h3>Open T3 Code (and Sign In With Your Own Account)</h3>
+          <p>
+            Launch <strong>T3 Code</strong> on Windows. In Settings / Providers, make sure you are signed in with
+            <strong>your own separate account</strong> (your own AI &amp; email logins) so your work and billing
+            stay cleanly separate from Michel's.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="num">2</div>
+        <div>
+          <h3>Add Your Home Base Folder</h3>
+          <p>
+            In the left sidebar of T3 Code, click <strong>+ Add Project</strong> and select
+            <code>C:\Matthews-Home-Base</code>. Your agent will automatically read
+            <code>AGENTS.md</code> and your starter guides — it already knows how to work with you!
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="num">3</div>
+        <div>
+          <h3>Say Hello &amp; Name Your Agent</h3>
+          <p>
+            Start a new thread inside <strong>Matthews-Home-Base</strong> and send your first message.
+            Feel free to copy and paste this opener (or write your own):
+          </p>
+          <div class="prompt-box">
+            <span class="prompt-text" id="starterPrompt">Hi! I'm Matthew — please read my Home Base handoff files, say hello, and let's get started on our first session!</span>
+            <button class="btn" onclick="copyText('starterPrompt', this)">Copy Starter Message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2>What You Can Build Here</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">✍️</div>
+        <h3>Written Projects</h3>
+        <p>Organize stories, essays, outlines, and revisions — or build your own distraction-free writing desk and export clean Word/PDF drafts.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🌐</div>
+        <h3>Web Building</h3>
+        <p>Design personal websites, writer portfolios, and interactive pages that preview live right on your screen before publishing anywhere.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🖼️</div>
+        <h3>Image Editing</h3>
+        <p>Resize, crop, batch-convert, build contact sheets, and organize artwork or photo libraries without tedious clicking.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🎬</div>
+        <h3>Movie &amp; Video Work</h3>
+        <p>Trim clips, assemble reels, convert formats, pull audio tracks, or generate clean subtitles using built-in studio tools.</p>
+      </div>
+      <div class="card">
+        <div class="icon">💪</div>
+        <h3>Fitness Goals</h3>
+        <p>Create a custom local workout tracker, weekly training log, and visual progress chart tailored to your exact routine.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📊</div>
+        <h3>Budget &amp; Financial Goals</h3>
+        <p>Build 100% private, offline monthly budgets, calculators, and savings-goal dashboards that stay strictly on your computer.</p>
+      </div>
+    </div>
+
+    <section class="callout">
+      <h3>Privacy &amp; Separation — Built Right Into Your Agent's Rules</h3>
+      <ul>
+        <li><strong>Strictly Separate From Michel:</strong> Your Home Base lives in <code>C:\Matthews-Home-Base\</code> and your agent is instructed never to touch Michel's external drive.</li>
+        <li><strong>Your Own Logins:</strong> Use your own separate Google, GitHub, and AI accounts. Your agent will always set repo-local Git identity inside your projects.</li>
+        <li><strong>Financial Data Stays Local:</strong> Real budget numbers, bank exports, and spreadsheets stay strictly offline and gitignored — never uploaded to the internet.</li>
+        <li><strong>Your Agent Remembers:</strong> Over time, your agent keeps notes in <code>notes\about-matthew.md</code> and <code>notes\ideas.md</code> so you don't have to repeat yourself.</li>
+      </ul>
+    </section>
+
+    <footer>
+      Prepared for Matthew &bull; Everything lives cleanly inside <code>C:\Matthews-Home-Base\</code>.
+    </footer>
+  </div>
+
+  <script>
+    function copyText(id, btn) {
+      const text = document.getElementById(id).textContent.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = prev; }, 1600);
+      });
+    }
+  </script>
+</body>
+</html>
